@@ -1,0 +1,32 @@
+## Each MVP milestone outlines the functionality that will be progressively built up
+
+### MVP v0.1 - Working Prototype
+- Fields parsed from bullet lists
+  - multivalue fields
+- Section headers with optional fields
+- Top-level collections on # Heading with {collection:Type} tag
+- Nested nodes inside collections on ## Heading with {Type} tag
+- Paragraph blocks currently stored as a pseudo-field
+
+### MVP v0.2 - Refactor Narrative Storage
+Move narrative paragraph content out of the fake `summary` attribute and into a dedicated property on each element.
+
+#### Key Design Changes:
+`LoreElement` (base class) or a derived base class gains a string `summary` property.
+This property stores:
+- Any paragraph
+- Any non-field ListBlock (e.g. bullet points after a paragraph)
+- Quotes or other non-heading, non-field blocks
+
+Attributes specifically do not support narrative (enforced by validator or by parser)
+
+#### Required Parser Behavior:
+When parsing a node or section:
+- Look for fields first (if allowed)
+- Then collect all non-heading blocks into narrative (unless part of a nested element)
+- If a second field block appears after narrative begins → throw exception
+
+### MVP v0.3 - Nested Node Support
+Support embedded nodes or node collections inside a parent node.
+#### Structure Plan:
+> STILL DETERMINING
