@@ -26,7 +26,13 @@ When parsing a node or section:
 - Then collect all non-heading blocks into narrative (unless part of a nested element)
 - If a second field block appears after narrative begins → throw exception
 
-### MVP v0.3 - Nested Node Support & Extended Types
+### MVP v0.3 - Divided nodes
+Nodes should be able to be defined across multiple files. For example, a character may have 3 files which a user prefers to keep divided.
+1. The top-level heading should have the same name and same tag
+2. Checking for required attributes/sections/subnodes and collections should be done after all parsing.
+3. Figure out how merging should occur...
+
+### MVP v0.4 - Nested Node Support & Extended Types
 Support embedded nodes or node collections inside a parent node, and allow defined types to inherit from another
 #### Structure Plan:
 1. Add interface for INodeContainer
