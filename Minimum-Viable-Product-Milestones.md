@@ -26,7 +26,12 @@ When parsing a node or section:
 - Then collect all non-heading blocks into narrative (unless part of a nested element)
 - If a second field block appears after narrative begins → throw exception
 
-### MVP v0.3 - Nested Node Support
-Support embedded nodes or node collections inside a parent node.
+### MVP v0.3 - Nested Node Support & Extended Types
+Support embedded nodes or node collections inside a parent node, and allow defined types to inherit from another
 #### Structure Plan:
-> STILL DETERMINING
+1. Add interface for INodeContainer
+2. Figure out how embedded nodes will be defined. Only one embedded node allowed? Probably. Naming? Can probably use any name, as long as it's of the correct type.
+3. Type Inheritance example:
+  - Characters, gods, monsters, all need their own types but have similar attributes like name, species, origin etc.
+  - Have a base types called being with those common attributes defined.
+  - Character type will extend that, and add new attributes/nodes/collections needed specifically for characters.
