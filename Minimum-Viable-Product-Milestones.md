@@ -31,6 +31,24 @@ Nodes should be able to be defined across multiple files. For example, a charact
 1. The top-level heading should have the same name and same tag
 2. Checking for required attributes/sections/subnodes and collections should be done after all parsing.
 3. Figure out how merging should occur...
+4. Should I instead shift to using IDs, as in a new type of key-value to heading tags?
+  - example:
+    - main node:
+    ````markdown
+    # Paula Mer Verdell {Character}
+    ...
+    ````
+    - separated node example 1, different file that may describe additional info that might not fit well or be too extensive to be placed in the main file:
+      - uses same heading title and tagged type to merge nodes
+    ````markdown
+    # Paula Mer Verdell {Character}
+    ````
+    - separated node example 2, nested node in different file that is used for describing additional info for a character stored in a child/nested node:
+      - uses `parent` key-value tag to define the parent node by name
+    ````Markdown
+    # Paula's Wardrobe {collection:Outfit, parent:Paula Mer Verdell}
+    ````
+5. User should not need to define node separation in the YAML settings. Will be allowed by default, but a setting could be used to disable it. If parent tags or nodes with the same name on the same level are found, an error should be thrown.
 
 ### MVP v0.4 - Nested Node Support & Extended Types
 Support embedded nodes or node collections inside a parent node, and allow defined types to inherit from another
