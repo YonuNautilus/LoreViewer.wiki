@@ -41,3 +41,31 @@ Support embedded nodes or node collections inside a parent node, and allow defin
   - Characters, gods, monsters, all need their own types but have similar attributes like name, species, origin etc.
   - Have a base types called being with those common attributes defined.
   - Character type will extend that, and add new attributes/nodes/collections needed specifically for characters.
+
+#### MVP v0.5 - Validator
+After parsing, a validation process will occur. This will traverse all nodes, collections, and attributes, ensure that their contents match what is required by their definitions. Errors in validation should show as errors and be marked/described in UI.
+
+#### MVP v0.6 - Linking Nodes
+Similar to Divided nodes, we should allow a node to have a 'hyperlink' to another node. (will need UI changes, look into [Outsystems WebViewControl](https://github.com/OutSystems/WebView), appears to be Linux compatible)
+##### Structure Ideas
+- Things like a Glossary file may be useful to have a built-in type for. Lore-specific words can be defined there.
+  - allowing a setting to turn on/off linking. While on, instances of the defined terms in the glossary can be marked specially that, when clicked, show a definition or bring you to the glossary OR where the info about the term lives (i.e. Glossary may define FBI as Federal Bureau of Investigation, clicking on it would bring the user to the FBI LoreNode, rather than to the glossary - an optional feature).
+- Allowing node titles (character names, etc) to be similarly linkable between 
+- May need new node viewing components in UI.
+
+Will this be done during the parsing/validation process? Or be handled when node info is displayed?
+
+#### MVP v0.7 - Tab System
+Similar to Notepad++, use tabs to keep multiple LoreElements in a quick-access state.
+No allowing direct editing at this stage. Still just viewing.
+
+#### MVP v0.8 - LoreElement metadata for future direct-editing of markdown files
+Metadata would include line number in file, block index (in Markdig MarkdownDocument), file path possibly
+##### Structure Ideas
+- While parsing, keep a structure, a collection of some kind, with all of the MarkdownDocuments of each file parsed - nodes given an ID associated with each MarkdownDocument. Using block index stored in LoreElement metadata to show info to be displayed.
+
+#### MVP v0.9 - Settings Editor
+Users should be able to create and modify the YAML-defined settings in-app.
+
+#### MVP v1.0 - Direct Editing
+User can pull up the markdown of a node, or some representation of it, and make direct changes to it in-app.
