@@ -45,9 +45,17 @@ Nodes should be able to be defined across multiple files. For example, a charact
     ````
     - separated node example 2, nested node in different file that is used for describing additional info for a character stored in a child/nested node:
       - uses `parent` key-value tag to define the parent node by name
-    ````Markdown
+    ````markdown
     # Paula's Wardrobe {collection:Outfit, parent:Paula Mer Verdell}
     ````
+    - separated node example 3, non-top-level node with parent tag
+    ````markdown
+    # Character Wardrobes & Mechs {collection:Wardrobe}
+    
+    ## Paula's Wardrobe {Outfit, parentID:Paula Mer Verdell}
+    ....
+    ````
+
 5. User should not need to define node separation in the YAML settings. Will be allowed by default, but a setting could be used to disable it. If parent tags or nodes with the same name on the same level are found, an error should be thrown.
 
 ### MVP v0.4 - Nested Node Support & Extended Types
