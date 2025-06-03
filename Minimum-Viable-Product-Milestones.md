@@ -1,6 +1,6 @@
 ## Each MVP milestone outlines the functionality that will be progressively built up
 
-### MVP v0.1 - Working Prototype - [Release v0.1.0 Alpha](../../releases/tag/v0.1)
+### MVP v0.1 - Working Prototype - [Release v0.1.0 Alpha](../releases/tag/v0.1)
 - Fields parsed from bullet lists
   - multivalue fields
 - Section headers with optional fields
@@ -26,7 +26,7 @@ When parsing a node or section:
 - Then collect all non-heading blocks into narrative (unless part of a nested element)
 - If a second field block appears after narrative begins → throw exception
 
-### MVP v0.3 - Divided nodes - [Release v0.3.0 Alpha](../../releases/tag/v0.3)
+### MVP v0.3 - Divided nodes - [Release v0.3.0 Alpha](../releases/tag/v0.3)
 Nodes should be able to be defined across multiple files. For example, a character may have 3 files which a user prefers to keep divided.
 1. The top-level heading should have the same name and same tag
 2. Checking for required attributes/sections/subnodes and collections should be done after all parsing.
@@ -58,7 +58,7 @@ Nodes should be able to be defined across multiple files. For example, a charact
 
 5. User should not need to define node separation in the YAML settings. Will be allowed by default, but a setting could be used to disable it. If parent tags or nodes with the same name on the same level are found, an error should be thrown.
 
-#### Actual Implementation ([tag v0.3](../../releases/tag/v0.3))
+#### Actual Implementation ([tag v0.3](../releases/tag/v0.3))
 1. Top-level nodes (on level 1 headings) with the same name and same type tag are merged into a `LoreCompositeNode`.
 2. No ParentID, no merging of non-top-level nodes to another node.
 
