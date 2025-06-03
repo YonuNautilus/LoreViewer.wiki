@@ -58,6 +58,12 @@ Nodes should be able to be defined across multiple files. For example, a charact
 
 5. User should not need to define node separation in the YAML settings. Will be allowed by default, but a setting could be used to disable it. If parent tags or nodes with the same name on the same level are found, an error should be thrown.
 
+#### Actual Implementation ([tag v0.3](../../releases/tag/v0.3))
+1. Top-level nodes (on level 1 headings) with the same name and same type tag are merged into a `LoreCompositeNode`.
+2. No ParentID, no merging of non-top-level nodes to another node.
+
+This is due to certain complexities that may be resolved in a later MVP, particularly Node linking/referencing
+
 ### MVP v0.4 - Nested Node Support & Extended Types
 Support embedded nodes or node collections inside a parent node, and allow defined types to inherit from another
 #### Structure Plan:
