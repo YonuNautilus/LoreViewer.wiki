@@ -1,6 +1,6 @@
 ## Each MVP milestone outlines the functionality that will be progressively built up
 
-### MVP v0.1 - Working Prototype
+### MVP v0.1 - Working Prototype - [Release v0.1.0 Alpha](../../releases/tag/v0.1)
 - Fields parsed from bullet lists
   - multivalue fields
 - Section headers with optional fields
@@ -8,7 +8,7 @@
 - Nested nodes inside collections on ## Heading with {Type} tag
 - Paragraph blocks currently stored as a pseudo-field
 
-### MVP v0.2 - Refactor Narrative Storage
+### MVP v0.2 - Refactor Narrative Storage - [Release v0.2.0 Alpha](../../releases/tag/v0.3)
 Move narrative paragraph content out of the fake `summary` attribute and into a dedicated property on each element.
 
 #### Key Design Changes:
@@ -26,7 +26,7 @@ When parsing a node or section:
 - Then collect all non-heading blocks into narrative (unless part of a nested element)
 - If a second field block appears after narrative begins → throw exception
 
-### MVP v0.3 - Divided nodes
+### MVP v0.3 - Divided nodes - [Release v0.3.0 Alpha](../../releases/tag/v0.3)
 Nodes should be able to be defined across multiple files. For example, a character may have 3 files which a user prefers to keep divided.
 1. The top-level heading should have the same name and same tag
 2. Checking for required attributes/sections/subnodes and collections should be done after all parsing.
