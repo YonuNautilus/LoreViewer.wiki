@@ -74,6 +74,9 @@ Support embedded nodes or node collections inside a parent node, and allow defin
   - Have a base types called being with those common attributes defined.
   - Character type will extend that, and add new attributes/nodes/collections needed specifically for characters.
 
+### MVP v0.4.1 - Field/Attribute Picklist
+Allow defining picklists for fields.
+
 ### MVP v0.5 - Validator
 After parsing, a validation process will occur. This will traverse all nodes, collections, and attributes, ensure that their contents match what is required by their definitions. Errors in validation should show as errors and be marked/described in UI.
 
