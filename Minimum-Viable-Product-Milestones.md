@@ -1,4 +1,7 @@
-## Each MVP milestone outlines the functionality that will be progressively built up
+# Each MVP milestone outlines the functionality that will be progressively built up
+---
+
+## Alpha v0.X - Viewing
 
 ### MVP v0.1 - Working Prototype - [Release v0.1.0 Alpha](../releases/tag/v0.1)
 - Fields parsed from bullet lists
@@ -99,8 +102,19 @@ Metadata would include line number in file, block index (in Markdig MarkdownDocu
 #### Structure Ideas
 - While parsing, keep a structure, a collection of some kind, with all of the MarkdownDocuments of each file parsed - nodes given an ID associated with each MarkdownDocument. Using block index stored in LoreElement metadata to show info to be displayed.
 
-### MVP v0.9 - Settings Editor
+### MVP v0.9 - Better Node viewing UI
+
+Instead of using the tree view that exists by v0.4, we need a better way - select a node, show all fields w/ attributes in one view, and sections that can be opened up, subnodes and collections that can be opened up, etc.
+
+---
+
+## Alpha v1.X - Editing
+
+### MVP v1.0 - Settings Editor
 Users should be able to create and modify the YAML-defined settings in-app.
 
-### MVP v1.0 - Direct Editing
+### MVP v1.1 - Warning and Error Fixing
+Somehow, users should be able to select errors and be taken to an interface to allow editing based on the error and its file line number.
+
+### MVP v1.? - Direct Editing
 User can pull up the markdown of a node, or some representation of it, and make direct changes to it in-app.
