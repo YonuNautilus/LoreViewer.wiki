@@ -77,6 +77,15 @@ Support embedded nodes or node collections inside a parent node, and allow defin
   - Have a base types called being with those common attributes defined.
   - Character type will extend that, and add new attributes/nodes/collections needed specifically for characters.
 
+#### Actual Implementation ([tag v0.4](../releases/tag/v0.4))
+1. In YAML, nodes have an additional property `embeddedNodeDefs`
+2. Each entry of `embeddedNodeDefs` must have `entryTypeName` matching a defined `LoreTypeDefinition`
+3. Each entry may have a `name` as well - if one is defined, the embedded node in markdown must have this name as its heading text (title)
+4. If there are multiple embedded nodes defined of the same type, those definitions *must* have a `name`
+5. If there are embedded nodes on multiple levels of inheritance of types (ie one for TypeA, one for TypeB, and one for TypeC, where TypeA -> TypeB -> TypeC), the *least abstract* type (TypeC) does not need a `name`, but *all* of the other embedded nodes of its parent type(s) *must* have a name
+
+Holy moly. I implemented it INCORRECTLY the first time around. Felt really good until I realized how badly I had gotten it, had to turn back and establish these rules, new unit tests etc.
+
 ### MVP v0.5 - Validator
 After parsing, a validation process will occur. This will traverse all nodes, collections, and attributes, ensure that their contents match what is required by their definitions. Errors in validation should show as errors and be marked/described in UI.
 
