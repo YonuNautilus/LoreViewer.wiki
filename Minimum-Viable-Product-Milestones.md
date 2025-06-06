@@ -77,7 +77,7 @@ Support embedded nodes or node collections inside a parent node, and allow defin
   - Have a base types called being with those common attributes defined.
   - Character type will extend that, and add new attributes/nodes/collections needed specifically for characters.
 
-#### Actual Implementation ([tag v0.4](../releases/tag/v0.4))
+#### Actual Implementation (of nested (aka embedded) nodes) ([tag v0.4](../releases/tag/v0.4))
 1. In YAML, nodes have an additional property `embeddedNodeDefs`
 2. Each entry of `embeddedNodeDefs` must have `entryTypeName` matching a defined `LoreTypeDefinition`
 3. Each entry may have a `name` as well - if one is defined, the embedded node in markdown must have this name as its heading text (title)
