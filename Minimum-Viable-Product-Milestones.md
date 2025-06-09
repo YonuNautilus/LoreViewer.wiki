@@ -67,7 +67,7 @@ Nodes should be able to be defined across multiple files. For example, a charact
 
 This is due to certain complexities that may be resolved in a later MVP, particularly Node linking/referencing
 
-### MVP v0.4 - Nested Node Support & Extended Types
+### MVP v0.4 - Nested Node Support & Extended Types [Release v0.4.0 Alpha](../releases/tag/v0.4)
 Support embedded nodes or node collections inside a parent node, and allow defined types to inherit from another
 #### Structure Plan:
 1. Add interface for INodeContainer
