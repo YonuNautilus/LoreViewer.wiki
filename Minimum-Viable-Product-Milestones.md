@@ -89,7 +89,7 @@ Holy moly. I implemented it INCORRECTLY the first time around. Felt really good 
 ### MVP v0.5 - Validator
 After parsing, a validation process will occur. This will traverse all nodes, collections, and attributes, ensure that their contents match what is required by their definitions. Errors in validation should show as errors and be marked/described in UI.
 
-### MVP v0.5.1 - Increasing Parsing Efficiency.
+### MVP v0.5.1 - Increasing Parsing Efficiency
 
 Parsing markdown files can be pretty slow for a sizeable lore folder. It would be helpful to multithread this functionality. Read a few files at a time, collect all parsed nodes into some collection. After reading all files is done, do node merging (into LoreCompositeNode), and run validation. Validation may need to occur on a single thread for now.
 
@@ -103,6 +103,12 @@ In the UI, show parsing and validation errors. Give users an option to open the 
    1. If Notepad++ is installed, allow users to select an option to open in NP++ or a popup in LoreViewer. If NP++ is not installed, only open in LoreViewer popup.
 2. When a parsed LoreElement is selected, display validation errors. Give users a button to open the file at the line where the error occurred.
 3. On the list of parsing errors, click a button for that error to open the file to the line where the error occurred.
+
+### MVP v0.5.3 - Parsed Node Display Order
+
+Need to determine details:
+1. Some kind of list defined in Lore_Settings.yaml?
+2. Allow sorting by different types (first by TypeDefinition, then by a Field in that definition?)
 
 ### MVP v0.6 - Linking Nodes
 Similar to Divided nodes, we should allow a node to have a 'hyperlink' to another node. (will need UI changes, look into [Outsystems WebViewControl](https://github.com/OutSystems/WebView), appears to be Linux compatible)
