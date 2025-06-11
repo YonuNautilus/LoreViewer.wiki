@@ -1,8 +1,6 @@
 # Each MVP milestone outlines the functionality that will be progressively built up
 ---
 
-## Alpha v0.X - Viewing
-
 ### MVP v0.1 - Working Prototype - [Release v0.1.0 Alpha](../releases/tag/v0.1)
 - Fields parsed from bullet lists
   - multivalue fields
