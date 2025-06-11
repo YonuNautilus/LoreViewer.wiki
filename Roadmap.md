@@ -132,12 +132,14 @@ Metadata would include line number in file, block index (in Markdig MarkdownDocu
 #### Structure Ideas
 - While parsing, keep a structure, a collection of some kind, with all of the MarkdownDocuments of each file parsed - nodes given an ID associated with each MarkdownDocument. Using block index stored in LoreElement metadata to show info to be displayed.
 
-### MVP v0.9.1 - Better Node viewing UI
+### Better Node viewing UI
 
 Instead of using the tree view that exists by v0.4, we need a better way - select a node, show all fields w/ attributes in one view, and sections that can be opened up, subnodes and collections that can be opened up, etc.
 
-### Field/Attribute Picklist
-Allow defining picklists for fields.
+
+### Field/Attribute MORE OPTIONS
+- Allow defining picklists for fields.
+- Color field, with a color picker option in UI
 
 ### Warning and Error Fixing
 Somehow, users should be able to select errors and be taken to an interface to allow editing based on the error and its file line number.
