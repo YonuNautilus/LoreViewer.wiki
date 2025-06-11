@@ -104,19 +104,16 @@ In the UI, show parsing and validation errors. Give users an option to open the 
 2. When a parsed LoreElement is selected, display validation errors. Give users a button to open the file at the line where the error occurred.
 3. On the list of parsing errors, click a button for that error to open the file to the line where the error occurred.
 
-### MVP v0.5.3 - Parsed Node Display Order
+### MVP v0.6 - Settings Editor
+Users should be able to create and modify the YAML-defined settings in-app.
+
+## Future Issues:
+
+### Parsed Node Display Order
 
 Need to determine details:
 1. Some kind of list defined in Lore_Settings.yaml?
 2. Allow sorting by different types (first by TypeDefinition, then by a Field in that definition?)
-
-
-### MVP v0.6 - Settings Editor
-Users should be able to create and modify the YAML-defined settings in-app.
-
-# Future Issues:
-
-## Viewing/Parsing features
 
 ### Linking Nodes
 Similar to Divided nodes, we should allow a node to have a 'hyperlink' to another node. (will need UI changes, look into [Outsystems WebViewControl](https://github.com/OutSystems/WebView), appears to be Linux compatible)
