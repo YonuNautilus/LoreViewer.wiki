@@ -110,7 +110,11 @@ Need to determine details:
 1. Some kind of list defined in Lore_Settings.yaml?
 2. Allow sorting by different types (first by TypeDefinition, then by a Field in that definition?)
 
-### MVP v0.6 - Linking Nodes
+
+### MVP v0.6 - Settings Editor
+Users should be able to create and modify the YAML-defined settings in-app.
+
+### MVP v0.7 - Linking Nodes
 Similar to Divided nodes, we should allow a node to have a 'hyperlink' to another node. (will need UI changes, look into [Outsystems WebViewControl](https://github.com/OutSystems/WebView), appears to be Linux compatible)
 #### Structure Ideas
 - Things like a Glossary file may be useful to have a built-in type for. Lore-specific words can be defined there.
@@ -120,30 +124,27 @@ Similar to Divided nodes, we should allow a node to have a 'hyperlink' to anothe
 
 Will this be done during the parsing/validation process? Or be handled when node info is displayed?
 
-### MVP v0.7 - Tab System
+### MVP v0.8 - Tab System
 Similar to Notepad++, use tabs to keep multiple LoreElements in a quick-access state.
 No allowing direct editing at this stage. Still just viewing.
 
-### MVP v0.8 - LoreElement metadata for future direct-editing of markdown files
+### MVP v0.9 - LoreElement metadata for future direct-editing of markdown files
 Metadata would include line number in file, block index (in Markdig MarkdownDocument), file path possibly
 #### Structure Ideas
 - While parsing, keep a structure, a collection of some kind, with all of the MarkdownDocuments of each file parsed - nodes given an ID associated with each MarkdownDocument. Using block index stored in LoreElement metadata to show info to be displayed.
 
-### MVP v0.9 - Better Node viewing UI
+### MVP v0.9.1 - Better Node viewing UI
 
 Instead of using the tree view that exists by v0.4, we need a better way - select a node, show all fields w/ attributes in one view, and sections that can be opened up, subnodes and collections that can be opened up, etc.
 
 ---
 
-## Alpha v1.X - Editing
+## Alpha v1.X
 
-### MVP v1.0 - Settings Editor
-Users should be able to create and modify the YAML-defined settings in-app.
-
-### MVP v1.0.1 - Field/Attribute Picklist
+### MVP v1.1 - Field/Attribute Picklist
 Allow defining picklists for fields.
 
-### MVP v1.1 - Warning and Error Fixing
+### MVP v1.? - Warning and Error Fixing
 Somehow, users should be able to select errors and be taken to an interface to allow editing based on the error and its file line number.
 
 ### MVP v1.? - Direct Editing
