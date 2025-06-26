@@ -12,7 +12,7 @@ For example, one may want to have different types of items that share a set of c
 
 Each of these Types that extend Item will have the Name field and Origin section, but they can also have their own contents as well - Weapon may need a Weapon Type field that Potion and Trinket do not need, or Trinket may have a Collection of Enchantments that the other don't need.
 
-The other properties for Type are simply lists of (other definitions)[##Valid-Contents)
+The other properties for Type are simply lists of [other definitions](##Valid-Contents)
 
 ## On Inheritance
 
