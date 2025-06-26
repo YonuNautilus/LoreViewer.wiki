@@ -21,12 +21,56 @@ The three `entry` properties are mutually exclusive. If multiple of these are fo
 
 ### On 'locally-defined' vs 'globally-defined' collections
 
+As of v0.6 (and beyond, until otherwise specified):
+
+In the context of LoreViewer schema (Lore_Settings.yaml), global and local definition applies only to Collection definitions.
+
+Consider this example settings file:
+
+```yaml
+types:
+  - name: Character
+    collections:
+      - name: Inventory
+        entryTypeName: Item
+      - name: Wardrobe:
+        entryCollection:
+          - name: Purpose
+            entryTypeName: Outfit
+      - name: Adventure Timelines
+        entryCollectionName: Timeline
+
+  - name: Item
+  - name: Outfit
+  - name: TimelineEvent
+
+collections:
+  - name: Timeline
+    entryTypeName: TimelineEvent
+```
+
+In the above, we define in the settings (i.e. 'globally':
+- 4 Types
+  - Character
+  - Item
+  - Outfit
+  - TimelineEvent
+- 1 Collection
+  - Timeline, which contains TimelineEvents
 
 
+There is only one globally defined collection, Timeline.
 
-## Example (from Types Definition page, not yet changed for Fields)
+Note that each collection defined WITHIN A TYPE are considered Locally Defined. This means Character's Collections Inventory, Wardrobe, and Adventure Timelines are considered local to Character (and any Types that extend Character).
+In current schema rules, Character cannot have a collection that is simply a globally defined one. It would be nice to have, but it is not yet supported.
 
-Here is what a Lore_Settings.yaml file may look like from the above example.
+So why have globally defined collection definitions?
+
+Imagine a lore file (markdown) that acts as a timeline record. The top level heading would be tagged as Timeline (a globally defined collection), and would contain subheadings that are parsed as type TimelineEvent. The resulting parsed collection is not attached to any other lore element: it is a standalone collection of events that is not and should not be a child of any other lore element like a character.
+
+
+## Example (Not yet modified for collection definitions)
+
 
 ```yaml
 types:
