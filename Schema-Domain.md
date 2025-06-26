@@ -2,7 +2,7 @@
 
 The schema domain is the first conceptual layer of LoreViewer. The schema file is in YAML format and comprises a set of Definitions which declare how certain elements of markdown are parsed and displayed.
 
-### Definition Types
+The kinds of definitions are as follows
 
 - [Type](#the-type-definition)
 - [Field](#the-field-definition)
