@@ -26,7 +26,7 @@ This means that if Type Weapon inherits field Name from its parent type Item, We
 Inherited collections and embedded nodes may also have their contained types changed, but only to types that extend the base contained type.
 If Type Magical Item extends Item and has a collection of Enchantment, and Weapon extends Magical Item, it will inherit Magical Item's collection of Enchantment. Then, if a type Weapon Enchantment is defined that extends Enchantment, we can change Weapon's collection contained-type to Weapon Enchantment, because Weapon Enchantment is a type of Enchantment.
 
-## Valid Contents:
+## Valid Contents
 
 - [Fields](Field-Definition)
   - Short descriptive elements
