@@ -107,6 +107,12 @@ Users should be able to create and modify the YAML-defined settings in-app.
 
 ## Future Issues:
 
+### Node Creation
+
+An option to create a new node: select a type, a file location (or default locations for types that could be set in schema settings).
+A UI with a place to fill out fields, sections, add stuff to collections, create embedded nodes.
+Will need to handle nodes divided among files
+
 ### Parsed Node Display Order
 
 Need to determine details:
