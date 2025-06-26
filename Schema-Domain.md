@@ -4,8 +4,8 @@ The schema domain is the first conceptual layer of LoreViewer. The schema file i
 
 ### Definition Types
 
-- [Type](Type-Defintion)
-- [Field](Field-Defintion)
+- [Type](Type-Definition)
+- [Field](Field-Definition)
 - [Section](Section-Definition)
 - [Collection](Collection-Definition)
 - [Embedded Node](Embedded-Node-Definition)
