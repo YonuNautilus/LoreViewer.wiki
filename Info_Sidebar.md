@@ -1,5 +1,5 @@
 <ul>
-  <li>LoreViewer Schema Definitions
+  <li><h2>LoreViewer Schema Definitions</h2>
     <ul>
       <li>Type Definition</li>
       <li>Field Definition</li>
