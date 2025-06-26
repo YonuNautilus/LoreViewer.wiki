@@ -1,8 +1,8 @@
 <ul>
-  <li><h2>LoreViewer Schema Definitions</h2>
+  <li><h1>LoreViewer Schema Definitions</h1>
     <ul>
-      <li>Type Definition</li>
+      <li><a href="type-definition">Type Definition</a></li>
       <li>Field Definition</li>
     </ul>
-</li>
+  </li>
 </ul>
