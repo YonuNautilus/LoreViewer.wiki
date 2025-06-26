@@ -105,6 +105,13 @@ In the UI, show parsing and validation errors. Give users an option to open the 
 ### MVP v0.6 - Settings Editor
 Users should be able to create and modify the YAML-defined settings in-app.
 
+#### Actual implementation
+Though this was a huge pain to implement due to Avalonia's TreeDataGrid being quite limited in 11.1.1 and not a lot of good documentation on it, once I got things working, the implementation was exactly as I'd hoped.
+
+Editor page has a left side hierarchical tree grid containing each definition in the settings file, properly displays inheritance, allows users to change values but only within certain bounds (ie, letting an inherited collection change its entry type to a type that is a SUBtype of the parent collection, disallowing the creation of looping type inheritance).
+
+When user is ready to save, an additional dialog appears that shows all the diffs between the original deserialized YAML and the new serialized YAML. Added a property to lore settings that allows users to turn on or off pruning for serialization (stops the writing of inherited properties that are not modified by the child type or field or whatever).
+
 ## Future Issues:
 
 ### Node Creation
