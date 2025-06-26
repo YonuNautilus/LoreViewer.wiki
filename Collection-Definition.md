@@ -2,7 +2,7 @@
 
 Collection definitions are a template setting out restrictions for and defining what is allowed is a grouping of elements.
 
-Sections are only allowed to contain either types or other collections.
+Collections are only allowed to contain either types or other collections.
 
 Collections are useful for things like: Inventory on a Character type; Locations in an Organization; Timeline Events on anything, really; or my favorite, Wardrobe on a Character (which contains Collections of Purpose, which in is a Collection of Outfit.
 
