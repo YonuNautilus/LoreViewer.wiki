@@ -120,7 +120,7 @@ Fields have a property `style` which describe how the associated attribute in ma
 | `NestedValues` | This field does not have a value itself, but instead contains other fields | I like to use `NestedValues` for an Appearance field, which would contain numerous fields for different elements of an appearance, like hair, size, etc |
 | `PickList` | Allows only values on a user-defined list | Great for limiting field (such as Species) values to a set list |
 
-The `contentType` property determines what *kind of information* can be given as a value for the field's attribute (in your lore markdown file).
+The `contentType` property determines what *kind of information* can be given as a value for the field's attribute (in your lore markdown file), and determines how the content of the parsed markdown will be displayed in-app. Content type does not have an effect for fields of style `NestedValues` or `Textual`. For now, picklists do not support content types other than strings of text.
 
 | Content Type | Uses | Example |
 |--------------|------|---------|
