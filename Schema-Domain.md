@@ -105,7 +105,7 @@ Fields are used to define the simple attributes that describe types or sections.
 
 ## Properties
 
-Fields have two properties, `style` and `required`.
+Fields have three properties, `style`, `contentType`, and `required`.
 
 When a field has `required` as true, the markdown must have that field defined (assuming the parent exists). So if field Appearance is not required, but its nested field Height *is* required, the associated type, when used in markdown, will only require Height *if* Appearance is written in that markdown.
 If a required field is missing, a validation error is raised.
@@ -120,6 +120,15 @@ Fields have a property `style` which describe how the associated attribute in ma
 | `NestedValues` | This field does not have a value itself, but instead contains other fields | I like to use `NestedValues` for an Appearance field, which would contain numerous fields for different elements of an appearance, like hair, size, etc |
 | `PickList` | NOT YET SUPPORTED.<br/>Allows only values on a user-defined list | Great for limiting field (such as Species) values to a set list |
 
+The `contentType` property determines what *kind of information* can be given as a value for the field's attribute (in your lore markdown file).
+
+| Content Type | Uses | Example |
+|--------------|------|---------|
+| `String` (default) | Any kind of text. Most fields will use the string content type | `- Name: Crognor` |
+| `Color` | A color, given as a hex code, but may optionally be given a name as well for reference only | `- Slime Color: #00FF00 (Straight up green)` |
+| `Number` | An integer or floating-point value. Values must be numeric (digits, periods and commas only) (Hex values MAY be supported in the future) | `- Kill Count: 7.5` |
+| `Date` | A date (day, month, year). Default format is dd/mm/yyyy | `- Date of Emergence: 15/05/2016` |
+| `Timespan` | A length of time (default .NET format `d.hh:mm:ss.fffffff`). I plan to support formats like `1 day, 3 hours` or `2h 30m` | `- Record Time of Holding Breath: 2:01:32` |
 
 ## Valid Contents:
 
