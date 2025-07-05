@@ -132,7 +132,7 @@ The `contentType` property determines what *kind of information* can be given as
 
 ## Valid Contents:
 
-- [Fields](Field-Definition)
+- [Fields](#the-field-definition)
   - Short descriptive elements (for fields with `style: NestedValues` only!)
 
 ## On field definition inheritance
@@ -210,9 +210,9 @@ Sections also have a Freeform switch. When true, no fields are allowed, but all 
 
 ## Valid Contents
 
-- [Fields](Field-Definition)
+- [Fields](#the-field-definition)
   - Short descriptive elements (if section is NOT freeform)
-- [Sections](Section-Definition)
+- [Sections](#the-section-definition)
   - Subsections: Longer descriptive elements, more loosely defined
 
 ## Example (TODO: NOT YET WRITTEN FOR SECTION DEFINITIONS)
