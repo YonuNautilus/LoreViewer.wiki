@@ -127,6 +127,7 @@ The `contentType` property determines what *kind of information* can be given as
 | `String` (default) | Any kind of text. Most fields will use the string content type | `- Name: Crognor` |
 | `Color` | A color, given as a hex code, but may optionally be given a name as well for reference only | `- Slime Color: #00FF00 (Straight up green)` |
 | `Number` | An integer or floating-point value. Values must be numeric (digits, periods and commas only) (Hex values MAY be supported in the future) | `- Kill Count: 7.5` |
+| `Quantity` | A number with units | `- Top Speed: 3 kmph` |
 | `Date` | A date (day, month, year). Default format is dd/mm/yyyy | `- Date of Emergence: 15/05/2016` |
 | `Timespan` | A length of time (default .NET format `d.hh:mm:ss.fffffff`). I plan to support formats like `1 day, 3 hours` or `2h 30m` | `- Record Time of Holding Breath: 2:01:32` |
 
