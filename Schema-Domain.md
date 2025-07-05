@@ -118,7 +118,7 @@ Fields have a property `style` which describe how the associated attribute in ma
 | `Mutltivalue` | Multiple values, like aliases, notable catchphrases | In markdown, Aliases is Multivalue:<br/><br/>`# Crognor The Headless {Character}`<br/>`- Name: Crognor`<br/>`- Aliases:`<br/>`  - Jimmy`<br/>`  - Dummy` |
 | `Textual` | Can be written in markdown as nested values, multiple values, single values, or just text, and it will all be condensed into a single textual value | In the above sample, if Aliases is set to style `Textual`, instead of a list of strings, you get a single string for those two list subitems as they appear in markdown |
 | `NestedValues` | This field does not have a value itself, but instead contains other fields | I like to use `NestedValues` for an Appearance field, which would contain numerous fields for different elements of an appearance, like hair, size, etc |
-| `PickList` | NOT YET SUPPORTED.<br/>Allows only values on a user-defined list | Great for limiting field (such as Species) values to a set list |
+| `PickList` | Allows only values on a user-defined list | Great for limiting field (such as Species) values to a set list |
 
 The `contentType` property determines what *kind of information* can be given as a value for the field's attribute (in your lore markdown file).
 
