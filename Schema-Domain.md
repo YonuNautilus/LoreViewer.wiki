@@ -135,6 +135,17 @@ The `contentType` property determines what *kind of information* can be given as
 - [Fields](Field-Definition)
   - Short descriptive elements (for fields with `style: NestedValues` only!)
 
+## On field definition inheritance
+
+A field from a parent type is inherited by any types extending that parent type. The extending type can override its inherited field definition, with some caveats.
+
+If the parent field's style is `SingleValue` (the default), the inherited field can override as `MultiValue` or `Textual`.
+
+Otherwise, the inherited field cannot override style.
+
+Inherited fields cannot override the `contentType` property.
+
+
 
 ## Example (from Types Definition page, not yet changed for Fields)
 
