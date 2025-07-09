@@ -43,13 +43,13 @@ If Type Magical Item extends Item and has a collection of Enchantment, and Weapo
 
 ## Valid Contents
 
-- [Fields](Field-Definition)
+- [Fields](#the-field-fefinition)
   - Short descriptive elements
-- [Sections](Section-Definition)
+- [Sections](#the-section-sefinition)
   - Longer descriptive elements, more loosely defined
-- [Collections](Collection-Definition)
+- [Collections](#the-collection-definition)
   - Sets of other elements
-- [Embedded Nodes](Embedded-Node-Definition)
+- [Embedded Nodes](#the-embedded-node-definition)
   - A single element within this type
 
 
@@ -148,45 +148,12 @@ Inherited fields cannot override the `contentType` property.
 
 
 
-## Example (from Types Definition page, not yet changed for Fields)
+## Example (TODO: CREATE FIELD YAML SAMPLE)
 
 Here is what a Lore_Settings.yaml file may look like from the above example.
 
 ```yaml
-types:
-  - name: Item
-    fields:
-      - name: Name
-      - name: Owner
-    sections:
-      - name: Origin
-      - name: Description
 
-  - name: Magical Item
-    extends: Item
-    collections:
-      - name: Enchantments
-        entryTypeName: Enchantment
-
-  - name: Weapon
-    extends: Magical Item
-    fields:
-      - name: Name
-        style: Multivalue
-      - name: Damage Points
-      - name: Weapon Type
-    collections:
-      - name: Enchantments
-        entryTypeName: Weapon Enchantment
-
-
-  - name: Enchantment
-    fields:
-      - name: Name
-      - name: Effect
-
-  - name: Weapon Enchantment
-    extends: Enchantment
 ```
 
 ---
@@ -216,45 +183,12 @@ Sections also have a Freeform switch. When true, no fields are allowed, but all 
 - [Sections](#the-section-definition)
   - Subsections: Longer descriptive elements, more loosely defined
 
-## Example (TODO: NOT YET WRITTEN FOR SECTION DEFINITIONS)
+## Example (TODO: CREATE SECTION DEFINITION YAML SAMPLE)
 
 Here is what a Lore_Settings.yaml file may look like from the above example.
 
 ```yaml
-types:
-  - name: Item
-    fields:
-      - name: Name
-      - name: Owner
-    sections:
-      - name: Origin
-      - name: Description
 
-  - name: Magical Item
-    extends: Item
-    collections:
-      - name: Enchantments
-        entryTypeName: Enchantment
-
-  - name: Weapon
-    extends: Magical Item
-    fields:
-      - name: Name
-        style: Multivalue
-      - name: Damage Points
-      - name: Weapon Type
-    collections:
-      - name: Enchantments
-        entryTypeName: Weapon Enchantment
-
-
-  - name: Enchantment
-    fields:
-      - name: Name
-      - name: Effect
-
-  - name: Weapon Enchantment
-    extends: Enchantment
 ```
 
 ---
@@ -332,45 +266,18 @@ So why have globally defined collection definitions?
 Imagine a lore file (markdown) that acts as a timeline record. The top level heading would be tagged as Timeline (a globally defined collection), and would contain subheadings that are parsed as type TimelineEvent. The resulting parsed collection is not attached to any other lore element: it is a standalone collection of events that is not and should not be a child of any other lore element like a character.
 
 
-## Example (Not yet modified for collection definitions)
+## Examples (TODO: CREATE COLLECTION DEFINITION YAML & MARKDOWN SAMPLES)
 
-
+### Schema sample
 ```yaml
-types:
-  - name: Item
-    fields:
-      - name: Name
-      - name: Owner
-    sections:
-      - name: Origin
-      - name: Description
 
-  - name: Magical Item
-    extends: Item
-    collections:
-      - name: Enchantments
-        entryTypeName: Enchantment
-
-  - name: Weapon
-    extends: Magical Item
-    fields:
-      - name: Name
-        style: Multivalue
-      - name: Damage Points
-      - name: Weapon Type
-    collections:
-      - name: Enchantments
-        entryTypeName: Weapon Enchantment
-
-
-  - name: Enchantment
-    fields:
-      - name: Name
-      - name: Effect
-
-  - name: Weapon Enchantment
-    extends: Enchantment
 ```
+
+### Markdown sample
+```markdown
+
+```
+
 
 ---
 ---
@@ -442,7 +349,7 @@ So why have globally defined collection definitions?
 Imagine a lore file (markdown) that acts as a timeline record. The top level heading would be tagged as Timeline (a globally defined collection), and would contain subheadings that are parsed as type TimelineEvent. The resulting parsed collection is not attached to any other lore element: it is a standalone collection of events that is not and should not be a child of any other lore element like a character.
 
 
-## Example (Not yet modified for collection definitions)
+## Example (TODO: CREATE EMBEDDED NODE YAML SAMPLE)
 
 
 ```yaml
