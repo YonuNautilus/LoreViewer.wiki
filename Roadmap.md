@@ -84,7 +84,7 @@ Support embedded nodes or node collections inside a parent node, and allow defin
 
 Holy moly. I implemented it INCORRECTLY the first time around. Felt really good until I realized how badly I had gotten it, had to turn back and establish these rules, new unit tests etc.
 
-### MVP v0.5 - Validator
+### MVP v0.5 - Validator [Release v0.5.0 Alpha](../releases/v0.5)
 After parsing, a validation process will occur. This will traverse all nodes, collections, and attributes, ensure that their contents match what is required by their definitions. Errors in validation should show as errors and be marked/described in UI.
 
 ### MVP v0.5.1 - Increasing Parsing Efficiency
@@ -102,7 +102,7 @@ In the UI, show parsing and validation errors. Give users an option to open the 
 2. When a parsed LoreElement is selected, display validation errors. Give users a button to open the file at the line where the error occurred.
 3. On the list of parsing errors, click a button for that error to open the file to the line where the error occurred.
 
-### MVP v0.6 - Settings Editor
+### MVP v0.6 - Settings Editor [Release v0.6.0 Alpha](../releases/tag/v0.6)
 Users should be able to create and modify the YAML-defined settings in-app.
 
 #### Actual implementation
