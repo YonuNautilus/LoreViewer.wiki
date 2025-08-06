@@ -31,12 +31,11 @@ The other properties for Type are simply lists of [other definitions](#valid-con
 
 ## On Inheritance
 
-Inheritance may be a little tricky, and unfortunately could be subject to change. In the settings YAML by default, inherited definitions are not saved to the file if the child inheriting them has not altered them. This can be turned on or off in settings with the `EnableSerializationPruning` property. True means to trim unaltered inherited properties, false is to keep it all in the YAML.
+Inheritance may be a little tricky, and unfortunately could be subject to change. In the settings YAML by default, inherited definitions are not saved to the file if the child inheriting them has not altered them. This can be turned on or off in settings with the `EnableSerializationPruning` property. True means serialized schema will lack unaltered inherited properties, false is means it will all be written to the schema YAML file.
 
-Inherited definitions can be altered? Yes. We'll see how well this plays out down the road, but I have allowed it for now.
+Can Inherited definitions can be altered? Not in any significant way, mostly the required property (can only be set to true on inherited definitions that are not already required), and some specifics about inherited field definitions.
 
 ### Inherited Type's Properties
-This means that if Type Weapon inherits field Name from its parent type Item, Weapon may change the style of the Name field to be Mutlivalue instead of the default single value.
 
 Inherited collections and embedded nodes may also have their contained types changed, but only to types that extend the base contained type.
 If Type Magical Item extends Item and has a collection of Enchantment, and Weapon extends Magical Item, it will inherit Magical Item's collection of Enchantment. Then, if a type Weapon Enchantment is defined that extends Enchantment, we can change Weapon's collection contained-type to Weapon Enchantment, because Weapon Enchantment is a type of Enchantment.
@@ -176,6 +175,11 @@ If a required field is missing, a validation error is raised.
 
 A field from a parent type is inherited by any types extending that parent type. The extending type can only override some specific properties of its parent field definition, such as the `required` property.
 
+For `picklist` and `referencelist` fields, the inherited version of those field definitions can narrow down the selectable options:
+- Parent picklist field definition uses picklist named Species, which contains options like 'Mammal,' 'Arthropod,' and 'Reptile,' each with more specific options within.
+  - The child type inheriting this field can modify its inherited version of the Species field to use only opitons in the 'Mammal' sublist, for example.
+- Parent referencelist field definition named Leader that accepts nodes of type Entity, for which there may be derived types like Beast, Monster, Character, and God.
+  - the child type inheriting this field can modify its inherited version of the Leader field to specify that only Characters can be selected (which is valid because Character is a subtype of Entity).
 
 ## Example (TODO: CREATE FIELD YAML SAMPLE)
 
@@ -201,7 +205,7 @@ Sections are good for things like: Original Story on a Character; Core Mission o
 
 Section Definitions have two properties, Freeform and required.
 
-When a Section has required as true, the markdown must have that section defined (assuming the parent exists). So if section called Origin Story is not required, but its subsection Early Life is required, the associated type, when used in markdown, will only require Early Life if Origin Story is written in that markdown. If a required section is missing, a validation error is raised.
+When a Section has the `required` property set to true, the markdown must have that section defined (assuming the parent exists). So if section called Origin Story is not required, but its subsection Early Life is required, the associated type, when used in markdown, will only require Early Life if Origin Story is written in that markdown. If a required section is missing, a validation error is raised.
 
 Sections also have a Freeform switch. When true, no fields are allowed, but all text, including lists (which is how fields are defined) will be lumped into that section's text contents. While this removes the ability for the Section to have fields, it does allow lists of information that aren't fields to be interpreted as next, if the user desires.
 
