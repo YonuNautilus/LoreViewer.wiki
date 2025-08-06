@@ -105,7 +105,61 @@ Fields are used to define the simple attributes that describe types or sections.
 
 ## Properties
 
-Fields have three properties, `style`, `contentType`, and `required`.
+Fields have these significant properties:
+
+### Cardinality (Property `cardinality`)
+
+| Cardinality | Uses | Example |
+|-------------|------|---------|
+| `SingleValue` *Default* | Attributes defined by this field definition can have only one value | You don't really need an example for this, do you? |
+| `MultiValue` | Attributes Defined by this field definition can list multiple values (as nested list items in markdown) | In markdown, Aliases is Multivalue:<br/><br/>`# Crognor The Headless <node type="Character"/>`<br/>`- Name: Crognor`<br/>`- Aliases:`<br/>`  - Jimmy`<br/>`  - Dummy`|
+
+### Content Type (Property `ContentType`)
+
+| Content Type | Uses |
+|-|-|
+| `String` *Default* | A string of text, no special parsing |
+| `Color` | A color as a hex code with name (ex: #FFFFFF Plain White) |
+| `Number` | A simple scalar numerical value |
+| `Quantity` | A number with units (like distance, velocity, pressure, angle, temperature) |
+| `Date` | A date (day, month, year). Default format is dd/mm/yyyy |
+| `DateRange` | A value with a start date/time to an end date/time |
+| `PickList` | A value selected from a user-defined list (like a list of species or classes) |
+| `ReferenceList` | A reference to another node in the lore library |
+
+### Input Structure (Property `structure`)
+
+| Input Structure | Uses | 
+|-|-|
+| `Normal` *Default* | Nothing to note, just a field that defined an attribute with value(s) | |
+| `Textual` | Parses attribute values written by user as JUST text, does not bother with `contentType`. All nested markdown list items are lumped into the value string |
+| `NestedValues` | This field does not define an attribute with a value or multiple values. Instead, this field acts as a container for other fields. |
+
+### Numeric Type (Property `numericType`)
+
+Applies only to fields with `contentType` `number`
+
+| Numeric Type | Uses |
+|-|-|
+| `Natural` *Default* | A positive integer |
+| `Integer` | An integer, negative or positive |
+| `Float` | A fractional number, negative or positive |
+
+### Quantity Unit Type (Property `quantityUnitType`)
+
+Applies only to field with `contentType` `quantity`
+
+| Quantity Unit Type | Uses |
+|-|-|
+| `length` | |
+| `mass` | |
+| `velocity` | |
+| `acceleration` | |
+| `timeduration` | |
+| `angle` | |
+| `temperature` | |
+| `pressure` | |
+
 
 When a field has `required` as true, the markdown must have that field defined (assuming the parent exists). So if field Appearance is not required, but its nested field Height *is* required, the associated type, when used in markdown, will only require Height *if* Appearance is written in that markdown.
 If a required field is missing, a validation error is raised.
