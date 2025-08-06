@@ -160,30 +160,10 @@ Applies only to field with `contentType` `quantity`
 | `temperature` | |
 | `pressure` | |
 
+### Required (Property `required`)
 
 When a field has `required` as true, the markdown must have that field defined (assuming the parent exists). So if field Appearance is not required, but its nested field Height *is* required, the associated type, when used in markdown, will only require Height *if* Appearance is written in that markdown.
 If a required field is missing, a validation error is raised.
-
-Fields have a property `style` which describe how the associated attribute in markdown can be formatted or what it can contain.
-
-| Stlye | Uses | Example |
-|-------|------|---------|
-| `SingleValue` (default) | Basic, single values (like a full name, date of birth) | Don't need to declare `style: SingleValue` in yaml, since this is the default |
-| `Mutltivalue` | Multiple values, like aliases, notable catchphrases | In markdown, Aliases is Multivalue:<br/><br/>`# Crognor The Headless {Character}`<br/>`- Name: Crognor`<br/>`- Aliases:`<br/>`  - Jimmy`<br/>`  - Dummy` |
-| `Textual` | Can be written in markdown as nested values, multiple values, single values, or just text, and it will all be condensed into a single textual value | In the above sample, if Aliases is set to style `Textual`, instead of a list of strings, you get a single string for those two list subitems as they appear in markdown |
-| `NestedValues` | This field does not have a value itself, but instead contains other fields | I like to use `NestedValues` for an Appearance field, which would contain numerous fields for different elements of an appearance, like hair, size, etc |
-| `PickList` | Allows only values on a user-defined list | Great for limiting field (such as Species) values to a set list |
-
-The `contentType` property determines what *kind of information* can be given as a value for the field's attribute (in your lore markdown file), and determines how the content of the parsed markdown will be displayed in-app. Content type does not have an effect for fields of style `NestedValues` or `Textual`. For now, picklists do not support content types other than strings of text.
-
-| Content Type | Uses | Example |
-|--------------|------|---------|
-| `String` (default) | Any kind of text. Most fields will use the string content type | `- Name: Crognor` |
-| `Color` | A color, given as a hex code, but may optionally be given a name as well for reference only | `- Slime Color: #00FF00 (Straight up green)` |
-| `Number` | An integer or floating-point value. Values must be numeric (digits, periods and commas only) (Hex values MAY be supported in the future) | `- Kill Count: 7.5` |
-| `Quantity` | A number with units | `- Top Speed: 3 kmph` |
-| `Date` | A date (day, month, year). Default format is dd/mm/yyyy | `- Date of Emergence: 15/05/2016` |
-| `Timespan` | A length of time (default .NET format `d.hh:mm:ss.fffffff`). I plan to support formats like `1 day, 3 hours` or `2h 30m` | `- Record Time of Holding Breath: 2:01:32` |
 
 ## Valid Contents:
 
@@ -192,13 +172,7 @@ The `contentType` property determines what *kind of information* can be given as
 
 ## On field definition inheritance
 
-A field from a parent type is inherited by any types extending that parent type. The extending type can override its inherited field definition, with some caveats.
-
-If the parent field's style is `SingleValue` (the default), the inherited field can override as `MultiValue` or `Textual`.
-
-Otherwise, the inherited field cannot override style.
-
-Inherited fields cannot override the `contentType` property.
+A field from a parent type is inherited by any types extending that parent type. The extending type can only override some specific properties of its parent field definition, such as the `required` property.
 
 
 
