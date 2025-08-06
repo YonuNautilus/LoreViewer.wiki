@@ -116,22 +116,22 @@ Fields have these significant properties:
 
 ### Content Type (Property `ContentType`)
 
-| Content Type | Uses |
-|-|-|
-| `String` *Default* | A string of text, no special parsing |
-| `Color` | A color as a hex code with name (ex: #FFFFFF Plain White) |
-| `Number` | A simple scalar numerical value |
-| `Quantity` | A number with units (like distance, velocity, pressure, angle, temperature) |
-| `Date` | A date (day, month, year). Default format is dd/mm/yyyy |
-| `DateRange` | A value with a start date/time to an end date/time |
-| `PickList` | A value selected from a user-defined list (like a list of species or classes) |
-| `ReferenceList` | A reference to another node in the lore library |
+| Content Type | Uses | Example |
+|-|-|-|
+| `String` *Default* | A string of text, no special parsing | `- Name: Joe Jackson` |
+| `Color` | A color as a hex code with name | `- Curtain Color: #FFFFFF Plain White` |
+| `Number` | A simple scalar numerical value (with modifiers for estimated values) | `- Number of Employees: <300` |
+| `Quantity` | A number with units (like distance, velocity, pressure, angle, temperature) | `- Top Speed: 600 mph` |
+| `Date` | A date (day, month, year). Default format is dd/mm/yyyy | `- Date of Emergence: 15/05/2016` |
+| `DateRange` | A value with a start date/time to an end date/time separated by a pipe character (`\|`) | `- Time Active: 10/04/2013 \| 15/05/2025` |
+| `PickList` | A value selected from a user-defined list (like a list of species or classes) | |
+| `ReferenceList` | A reference to another node in the lore library | |
 
 ### Input Structure (Property `structure`)
 
 | Input Structure | Uses | 
 |-|-|
-| `Normal` *Default* | Nothing to note, just a field that defined an attribute with value(s) | |
+| `Normal` *Default* | Nothing to note, just a field that defined an attribute with value(s) |
 | `Textual` | Parses attribute values written by user as JUST text, does not bother with `contentType`. All nested markdown list items are lumped into the value string |
 | `NestedValues` | This field does not define an attribute with a value or multiple values. Instead, this field acts as a container for other fields. |
 
@@ -160,6 +160,8 @@ Applies only to field with `contentType` `quantity`
 | `temperature` | |
 | `pressure` | |
 
+> More supported units to come! Potentially custom abbreviation for existing units definable in schema.
+
 ### Required (Property `required`)
 
 When a field has `required` as true, the markdown must have that field defined (assuming the parent exists). So if field Appearance is not required, but its nested field Height *is* required, the associated type, when used in markdown, will only require Height *if* Appearance is written in that markdown.
@@ -168,12 +170,11 @@ If a required field is missing, a validation error is raised.
 ## Valid Contents:
 
 - [Fields](#the-field-definition)
-  - Short descriptive elements (for fields with `style: NestedValues` only!)
+  - Nested fields (for fields with `structure: NestedValues` only!)
 
 ## On field definition inheritance
 
 A field from a parent type is inherited by any types extending that parent type. The extending type can only override some specific properties of its parent field definition, such as the `required` property.
-
 
 
 ## Example (TODO: CREATE FIELD YAML SAMPLE)
