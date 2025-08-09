@@ -112,6 +112,19 @@ Editor page has a left side hierarchical tree grid containing each definition in
 
 When user is ready to save, an additional dialog appears that shows all the diffs between the original deserialized YAML and the new serialized YAML. Added a property to lore settings that allows users to turn on or off pruning for serialization (stops the writing of inherited properties that are not modified by the child type or field or whatever).
 
+### MVP v0.7 - New Attribute and Tagging System (Release v0.7.0 Alpha](../releases/tag/v0.7)
+
+#### Plan: Field/Attribute MORE OPTIONS
+- Allow defining picklists for fields.
+- Color field, with a color picker option in UI
+
+#### Actual implementation:
+- Added those new field types
+- Changes node tags to use HTML instead of curly brackets.
+- This should be the last big change in alpha for schema editing.
+- No changes to parsed node info.
+- Adding landing page for the app
+
 ## Future Issues:
 
 ### Node Creation
@@ -148,11 +161,6 @@ Metadata would include line number in file, block index (in Markdig MarkdownDocu
 ### Better Node viewing UI
 
 Instead of using the tree view that exists by v0.4, we need a better way - select a node, show all fields w/ attributes in one view, and sections that can be opened up, subnodes and collections that can be opened up, etc.
-
-
-### Field/Attribute MORE OPTIONS
-- Allow defining picklists for fields.
-- Color field, with a color picker option in UI
 
 ### Warning and Error Fixing
 Somehow, users should be able to select errors and be taken to an interface to allow editing based on the error and its file line number.
