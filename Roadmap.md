@@ -112,7 +112,7 @@ Editor page has a left side hierarchical tree grid containing each definition in
 
 When user is ready to save, an additional dialog appears that shows all the diffs between the original deserialized YAML and the new serialized YAML. Added a property to lore settings that allows users to turn on or off pruning for serialization (stops the writing of inherited properties that are not modified by the child type or field or whatever).
 
-### MVP v0.7 - New Attribute and Tagging System (Release v0.7.0 Alpha](../releases/tag/v0.7)
+### MVP v0.7 - New Attribute and Tagging System [Release v0.7.0 Alpha](../releases/tag/v0.7)
 
 #### Plan: Field/Attribute MORE OPTIONS
 - Allow defining picklists for fields.
